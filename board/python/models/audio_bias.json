@@ -1,0 +1,22 @@
+{
+ "labels": [
+  "angry",
+  "disgust",
+  "fearful",
+  "happy",
+  "neutral",
+  "sad",
+  "surprised"
+ ],
+ "audio_model": "W_onnx_int8",
+ "audio_bias": {
+  "angry": -0.7,
+  "disgust": 0.4,
+  "fearful": 1.2,
+  "happy": 1.5,
+  "neutral": 0.0,
+  "sad": 0.0,
+  "surprised": 1.5
+ },
+ "fusion_weight": 0.5
+}

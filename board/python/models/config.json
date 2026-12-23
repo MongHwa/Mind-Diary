@@ -1,0 +1,27 @@
+{
+ "eval_labels": [
+  "angry",
+  "disgust",
+  "fearful",
+  "happy",
+  "neutral",
+  "sad",
+  "surprised"
+ ],
+ "audio_label2id": {
+  "angry": 0,
+  "calm": 1,
+  "disgust": 2,
+  "fearful": 3,
+  "happy": 4,
+  "neutral": 5,
+  "sad": 6,
+  "surprised": 7
+ },
+ "do_normalize": false,
+ "sample_rate": 16000,
+ "max_len": 64000,
+ "stt": "sense-voice ko int8 (sherpa-onnx)",
+ "scikit_learn_version": "1.6.1",
+ "fusion_weight": 0.15
+}

@@ -1,0 +1,4 @@
+numpy
+onnxruntime
+sherpa-onnx
+scikit-learn==1.6.1

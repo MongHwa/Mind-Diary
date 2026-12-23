@@ -1,0 +1,163 @@
+/* ============================================================
+   마음일기 · 키치 퍼플 테마
+   색을 바꾸고 싶으면 아래 :root 의 변수만 고치면 돼요.
+   ============================================================ */
+:root{
+  --ink:#3B1D63;          /* 진한 보라: 글자 / 테두리 / Dark purple: text / borders */
+  --ink-soft:#6B4E9B;     /* 보조 글자 / Secondary text */
+  --violet:#8B5CF6;       /* 포인트 보라 / Accent purple */
+  --lilac:#C9A7FF;        /* 연보라 (그림자) / Light purple (shadow) */
+  --lav:#EBDDFF;          /* 아주 연한 보라 / Very light purple */
+  --bg:#E8DCFF;           /* 페이지 배경 (단색 연보라) / Page background (solid light purple) */
+  --pink:#FF8BD1;         /* 키치 핑크 / Kitschy pink */
+  --pink-d:#FF5CB8;
+  --yellow:#FFE27A;       /* 고양이 노랑과 어울리는 버터색 / Butter color that goes with the cat's yellow */
+  --cream:#FFFBFF;        /* 카드 배경 / Card background */
+  --font-display:'Jua','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  --font-body:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;color:var(--ink);font-family:var(--font-body);
+  background:var(--bg);
+  min-height:100vh;
+}
+/* 배경에 둥둥 떠다니는 반짝이 / Sparkles floating in the background */
+body::before,body::after{position:fixed;z-index:0;pointer-events:none;color:#fff;text-shadow:0 0 12px var(--violet);animation:twinkle 3.2s infinite ease-in-out}
+body::before{content:"✦";top:11%;left:5%;font-size:34px}
+body::after{content:"♡";bottom:12%;right:6%;font-size:38px;color:var(--pink);animation-delay:-1.4s}
+main{position:relative;z-index:1;max-width:760px;margin:auto;padding:26px 20px 34px}
+
+header,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:26px}
+header b{
+  font-family:var(--font-display);font-weight:400;font-size:26px;letter-spacing:-.5px;
+  background:var(--violet);color:#fff;padding:6px 20px 8px;border:3px solid var(--ink);
+  border-radius:999px;box-shadow:4px 4px 0 var(--pink);transform:rotate(-2deg);
+}
+header span{color:var(--yellow);font-size:30px;line-height:0}
+header small{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 12px;color:var(--ink-soft);font-size:12px}
+small,.muted,footer{color:var(--ink-soft)}
+
+
+/* ---------- 감정 무대 ---------- / ---------- Emotion stage ---------- */
+#stage{
+  --tone:#EBDDFF;--glow:#B794F6;position:relative;text-align:center;padding:30px 16px 26px;overflow:hidden;
+  border:3px solid var(--ink);border-radius:42px;box-shadow:8px 8px 0 var(--glow);
+  background:var(--tone);
+  transition:background .8s,box-shadow .8s;
+}
+#stage::before{content:"✦";position:absolute;top:16px;left:22px;font-size:26px;color:#fff;text-shadow:0 0 10px var(--glow);animation:twinkle 2.6s infinite}
+#stage::after{content:"♡";position:absolute;top:20px;right:24px;font-size:24px;color:var(--pink-d);animation:twinkle 3s infinite -1s}
+.neu{--tone:#EBDDFF!important;--glow:#B794F6!important}
+.hap{--tone:#FFE3F4!important;--glow:#FF8FCB!important}
+.sad{--tone:#D9E4FF!important;--glow:#7D9BFF!important}
+.ang{--tone:#FFD3E3!important;--glow:#FF5C93!important}
+.fea{--tone:#DAD3FF!important;--glow:#7A6BFF!important}
+.dis{--tone:#D9F5E6!important;--glow:#55D69B!important}
+.sur{--tone:#FFF0C2!important;--glow:#FFB020!important}
+.eyebrow{
+  display:inline-block;font-size:12px;letter-spacing:1.6px;color:var(--ink);background:#fff;
+  border:2px solid var(--ink);border-radius:999px;padding:4px 14px;transform:rotate(-1.5deg);
+}
+.portrait{position:relative;height:250px;display:grid;place-items:center;margin:12px auto 6px}
+.halo{position:absolute;width:220px;height:220px;border-radius:50%;background:var(--glow);filter:blur(30px);opacity:.6;transition:background .8s}
+.portrait img{position:relative;width:220px;height:230px;object-fit:contain;filter:drop-shadow(0 12px 10px rgba(59,29,99,.28));animation:breathe 3s infinite ease-in-out}
+.hap img{animation:bounce 1.4s infinite}
+.sad img{animation:sad 3s infinite}
+.ang img,.fea img{animation:shake .35s infinite}
+.dis img{animation:tilt 2s infinite}
+.sur img{animation:pop 1.6s infinite}
+.portrait img.anim{animation:none}   /* 움직이는 클립(.webp)은 스스로 움직이므로 CSS 움직임은 끔 / Animated clips (.webp) move on their own, so CSS motion is turned off */
+#effects{position:absolute;inset:0;pointer-events:none}
+.particle{position:absolute;animation:float 2s infinite;opacity:.85;font-size:24px}
+
+h1{font-family:var(--font-display);font-weight:400;font-size:30px;margin:0;letter-spacing:-.5px;color:var(--ink);text-shadow:2px 2px 0 #fff}
+h2{font-family:var(--font-display);font-weight:400;font-size:18px;margin:0 0 12px;color:var(--ink)}
+p{font-size:14px;color:var(--ink-soft)}
+#connection{display:inline-block;background:#fff;border:2px dashed var(--lilac);border-radius:999px;padding:4px 14px;margin:6px 0 14px}
+
+/* ---------- 버튼 ---------- / ---------- Buttons ---------- */
+button{
+  font:inherit;font-weight:700;cursor:pointer;color:var(--ink);background:#fff;
+  border:2px solid var(--ink);border-radius:999px;padding:9px 18px;box-shadow:0 4px 0 var(--lilac);
+  transition:transform .08s,box-shadow .08s;
+}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--lilac)}
+#record{
+  display:grid;place-items:center;width:78px;height:78px;margin:auto;padding:0;color:#fff;
+  background:linear-gradient(145deg,var(--pink),var(--violet));border:3px solid var(--ink);border-radius:50%;
+  box-shadow:0 6px 0 var(--ink);
+}
+#record:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+#record svg{width:28px;height:28px}
+.active #record{background:linear-gradient(145deg,#FF7BAE,#FF3D81);animation:pulse 1.3s infinite}
+#record:disabled{opacity:.5;cursor:not-allowed;box-shadow:0 6px 0 var(--ink)}
+#timer{font-size:13px;margin-top:14px;color:var(--ink-soft)}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+
+/* ---------- 카드(패널) ---------- / ---------- Cards (panels) ---------- */
+.panel{
+  background:var(--cream);border:3px solid var(--ink);border-radius:30px;padding:22px;margin-top:22px;
+  box-shadow:6px 6px 0 var(--lilac);
+}
+.panel h2::before{content:"✿ ";color:var(--pink-d)}
+.heading h2{margin:0}
+#timeline{display:flex;gap:3px;min-height:18px;margin:12px 0;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+#timeline span{height:14px;flex:1;min-width:3px}
+.bar{height:12px;border:2px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;border-radius:999px}
+.stat{display:flex;align-items:center;gap:10px;font-size:13px;margin:10px 0}
+.stat span{width:42px}
+.entry{border-top:2px dashed var(--lilac);padding:12px 0;font-size:14px}
+summary{cursor:pointer;font-size:14px}
+details label{display:block;margin-top:16px;font-size:14px}
+#summary:not([hidden]){margin-top:20px;border-top:2px dashed var(--lilac);padding-top:12px}
+.representative{display:flex;align-items:center;gap:14px;padding:12px 16px;border:2px solid var(--ink);border-radius:22px;margin:12px 0;font-size:14px}
+.representative img{width:76px;height:76px;object-fit:contain}
+footer{text-align:center;font-size:12px;padding:26px}
+footer::before,footer::after{content:" ♡ ";color:var(--pink-d)}
+
+/* ---------- 음성 등록(온보딩) ---------- / ---------- Voice registration (onboarding) ---------- */
+body.onboarding #stage,body.onboarding .panel{display:none!important}
+#profile[hidden]{display:none}
+#profile:not([hidden]){
+  box-sizing:border-box;margin:24px 0;padding:40px 24px;text-align:center;min-height:340px;color:var(--ink);
+  background:var(--cream);
+  border:3px solid var(--ink);border-radius:30px;box-shadow:8px 8px 0 var(--lilac);
+}
+#profile h1{margin:18px 0 8px}
+#profileProgress,#profileFeedback{font-size:.85rem}
+#profileProgress{margin:30px 0 8px}
+#profileFeedback{display:block;margin-top:18px}
+#profileEmotion{margin:28px 0 12px}
+#profileText{font-size:1.25rem;font-weight:700;line-height:1.6;margin:12px 0;padding:22px 12px;background:var(--lav);
+  border:2px dashed var(--ink-soft);border-radius:20px;overflow-wrap:anywhere;color:var(--ink)}
+progress{appearance:none;-webkit-appearance:none;width:100%;height:16px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff}
+progress::-webkit-progress-bar{background:#fff}
+progress::-webkit-progress-value{background:linear-gradient(90deg,var(--pink),var(--violet));border-radius:999px}
+progress::-moz-progress-bar{background:linear-gradient(90deg,var(--pink),var(--violet))}
+
+/* ---------- 감정 확인 / 개인 판정기 ---------- / ---------- Emotion check / personal classifier ---------- */
+#review[hidden]{display:none}
+.segment{border-top:2px dashed var(--lilac);padding:14px 0}
+.segment p{white-space:pre-wrap;overflow-wrap:anywhere}
+.segment label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px}
+.segment select{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 12px}
+#confirmLabels{width:100%;color:#fff;background:linear-gradient(145deg,var(--pink),var(--violet));border:3px solid var(--ink);box-shadow:0 5px 0 var(--ink);padding:12px}
+#confirmLabels:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+#confirmLabels:disabled{opacity:.5;cursor:not-allowed}
+#personalStatus{line-height:1.7}
+
+/* ---------- 움직임 ---------- / ---------- Motion ---------- */
+@keyframes float{0%,100%{transform:translateY(8px);opacity:.25}50%{transform:translateY(-12px);opacity:.9}}
+@keyframes breathe{50%{transform:scale(1.035)}}
+@keyframes bounce{50%{transform:translateY(-13px)}}
+@keyframes sad{50%{transform:translateY(7px) rotate(-4deg)}}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes tilt{50%{transform:rotate(7deg)}}
+@keyframes pop{30%{transform:scale(1.1)}}
+@keyframes twinkle{0%,100%{transform:scale(.8) rotate(0);opacity:.5}50%{transform:scale(1.15) rotate(12deg);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 6px 0 var(--ink),0 0 0 0 rgba(255,92,184,.55)}50%{box-shadow:0 6px 0 var(--ink),0 0 0 16px rgba(255,92,184,0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){main{padding:18px 14px 28px}.portrait{height:230px}h1{font-size:26px}}

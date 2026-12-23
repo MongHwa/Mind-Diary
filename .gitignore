@@ -1,0 +1,18 @@
+# 모델 파일 (용량·라이선스 문제로 저장소에 올리지 않음)
+# Model files (not uploaded because of size and license)
+*.onnx
+*.joblib
+*.pt
+*.bin
+# 녹음·일기 기록·개인 보정 (개인정보)
+# Recordings, diary records, personal calibration (personal data)
+board/python/recordings/
+*.wav
+dashboard/feedback.json
+dashboard/feedback.json.tmp
+# 기타
+# Other
+__pycache__/
+.cache/
+.DS_Store
+.ipynb_checkpoints/

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>마음일기 · 액정 화면</title>
+<!--
+  다마고치 액정에 띄우는 전용 화면 (고양이 + 감정 배경만 보여줘요).
+  주소:  http://localhost:5000/static/device.html
+  옵션:  ?round=1  원형 액정용(가장자리를 동그랗게 자름)
+         ?label=0  아래 글자 숨기기
+         ?cursor=1 마우스 커서 보이기(개발할 때)
+  예)   http://localhost:5000/static/device.html?round=1&label=0
+  Dedicated screen for the Tamagotchi LCD (shows only the cat and emotion background).
+  URL:  http://localhost:5000/static/device.html
+  Options:  ?round=1  for a round LCD (crops the edges into a circle)
+            ?label=0  hide the text at the bottom
+            ?cursor=1 show the mouse cursor (for development)
+  e.g.   http://localhost:5000/static/device.html?round=1&label=0
+-->
+<style>
+:root{--tone:#EBDDFF;--glow:#B794F6;--ink:#3B1D63}
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#1b0f2e;cursor:none}
+body.cursor{cursor:auto}
+#screen{
+  position:relative;width:100vw;height:100vh;display:grid;place-items:center;overflow:hidden;
+  background:var(--tone);
+  transition:background .6s;
+}
+body.round #screen{border-radius:50%;width:100vmin;height:100vmin;margin:auto}
+body.round{display:grid;place-items:center}
+#cat{width:86vmin;height:86vmin;object-fit:contain;filter:drop-shadow(0 2vmin 2vmin rgba(59,29,99,.25))}
+#cat.anim{animation:none}
+#label{
+  position:absolute;bottom:5vmin;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font:700 4.2vmin/1 'Jua','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;color:var(--ink);
+  background:#fff;border:.6vmin solid var(--ink);border-radius:99px;padding:1.2vmin 3vmin;box-shadow:0 .9vmin 0 var(--glow);
+}
+body.nolabel #label{display:none}
+/* 듣는 중일 때 가장자리에 퍼지는 링 / Ring that spreads around the edges while listening */
+#ring{position:absolute;inset:3vmin;border:.8vmin solid var(--glow);border-radius:50%;opacity:0;pointer-events:none}
+body.listening #ring{animation:ring 1.6s infinite ease-out}
+@keyframes ring{0%{transform:scale(.82);opacity:.8}100%{transform:scale(1.04);opacity:0}}
+.neu{--tone:#EBDDFF;--glow:#B794F6}
+.hap{--tone:#FFE3F4;--glow:#FF8FCB}
+.sad{--tone:#D9E4FF;--glow:#7D9BFF}
+.ang{--tone:#FFD3E3;--glow:#FF5C93}
+.fea{--tone:#DAD3FF;--glow:#7A6BFF}
+.dis{--tone:#D9F5E6;--glow:#55D69B}
+.sur{--tone:#FFF0C2;--glow:#FFB020}
+</style>
+</head>
+<body class="neu">
+<div id="screen">
+  <div id="ring"></div>
+  <img id="cat" src="/static/images/neutral.png" alt="">
+  <div id="label">말을 걸어줘!</div>
+</div>
+<script src="/static/cat.js"></script>
+<script>
+const MAP={neu:['중립','neutral'],hap:['기쁨','happy'],sad:['슬픔','sad'],ang:['분노','angry'],
+           fea:['공포','fearful'],dis:['혐오','disgust'],sur:['놀람','surprised']};
+const STATUS={idle:'말을 걸어줘!',starting:'준비 중…',listening:'듣고 있어요',thinking:'생각 중…',
+              result:'마음을 살펴봐요',stopping:'정리 중…',done:'기록 완료!'};
+const q=new URLSearchParams(location.search);
+document.body.classList.toggle('round',q.get('round')==='1');
+document.body.classList.toggle('nolabel',q.get('label')==='0');
+document.body.classList.toggle('cursor',q.get('cursor')==='1');
+const label=document.getElementById('label');
+let cur='';
+function show(emotion,status){
+  const e=MAP[emotion]?emotion:'neu';
+  if(e!==cur){
+    for(const k of Object.keys(MAP))document.body.classList.remove(k);
+    document.body.classList.add(e);
+    catImage(MAP[e][1]);
+    cur=e;
+  }
+  document.body.classList.toggle('listening',status==='listening');
+  const active=!['idle','done'].includes(status);
+  label.textContent=active&&e!=='neu'?MAP[e][0]:(STATUS[status]||STATUS.idle);
+}
+async function poll(){
+  try{
+    const r=await fetch('/api/state',{cache:'no-store'});
+    if(!r.ok)throw Error();
+    const s=await r.json();
+    show(s.emotion,s.status);
+  }catch{label.textContent='연결 끊김…'}
+}
+setInterval(poll,700);poll();
+</script>
+</body>
+</html>
